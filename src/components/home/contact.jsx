@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FaPaperPlane, FaSpinner } from 'react-icons/fa';
+import { FaPaperPlane, FaSpinner, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { EditorialMark } from '@/components/layout/navbar';
 
 const Contact = () => {
   const [status, setStatus] = useState(null); // 'sending' | 'success' | 'error'
@@ -39,131 +40,186 @@ const Contact = () => {
       }, 5000);
     } catch (error) {
       console.error('❌ Contact Form Error:', error);
-      setErrorMessage(error.message || 'Something went wrong. Please try again or email me directly.');
+      setErrorMessage(
+        error.message || 'Something went wrong. Please try again or email me directly.'
+      );
       setStatus('error');
 
       setTimeout(() => {
         setStatus(null);
-      setErrorMessage('');
-    }, 6000);
-  }
-};
+        setErrorMessage('');
+      }, 6000);
+    }
+  };
 
-return (
-  <section
-    id="contact"
-    className="min-h-screen flex items-center justify-center px-4 sm:px-6 py-20 bg-[#030712] relative overflow-hidden"
-  >
-    {/* Background glow */}
-    <div className="pointer-events-none absolute bottom-0 right-0 h-[300px] w-[300px] rounded-full bg-orange-600/5 blur-[100px]" />
-
-    <div className="max-w-3xl w-full text-center relative z-10">
-      <span className="text-amber-400 font-mono text-sm tracking-wider uppercase">Get In Touch</span>
-      <h2 className="text-4xl md:text-5xl font-bold text-white mt-2 mb-6">
-        Contact Me
-      </h2>
-
-      <p className="text-gray-300 mb-8 max-w-xl mx-auto text-base sm:text-lg">
-        Got a project idea, want to collaborate, or just want to say hello? Drop me a message and I&apos;ll get back to you!
-      </p>
-
-      <form className="space-y-5 bg-white/5 border border-white/5 backdrop-blur-sm p-6 sm:p-10 rounded-2xl text-left" onSubmit={sendEmail}>
-
-        {/* Status Message */}
-        {status === 'success' && (
-          <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm text-center font-medium">
-            Message sent successfully! I will get back to you soon. ✅
+  return (
+    <section
+      id="contact"
+      className="bg-[#0E110E] text-[#E9E4DB] py-20 sm:py-28 px-4 sm:px-8"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Top Metadata Row */}
+        <div className="flex items-center justify-between border-b border-white/15 pb-4 mb-12">
+          <div className="flex items-center gap-3 font-mono-label text-xs uppercase tracking-[0.2em] text-[#9BA39B]">
+            <EditorialMark className="w-4 h-4 text-[#E9E4DB]" />
+            <span>05 // Get In Touch</span>
           </div>
-        )}
-        {status === 'error' && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center font-medium">
-            {errorMessage || 'Something went wrong. Please try again or email me directly.'} ❌
+          <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#9BA39B]">
+            Direct Inquiry
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Editorial Statement & Info */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div>
+              <h2 className="font-display text-6xl sm:text-7xl md:text-8xl leading-[0.86] text-[#E9E4DB]">
+                LET&apos;S
+                <br />
+                WORK
+                <br />
+                TOGETHER
+              </h2>
+              <p className="mt-6 text-sm sm:text-base text-[#9BA39B] leading-relaxed max-w-md">
+                Got a project idea, want to collaborate, or looking for a Full-Stack &amp; DevOps
+                engineer? Drop a message and I&apos;ll reply promptly.
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-6 border-t border-white/15">
+              <div>
+                <span className="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[#9BA39B] block">
+                  Email
+                </span>
+                <a
+                  href="mailto:khandanish909577@gmail.com"
+                  className="text-base sm:text-lg text-[#E9E4DB] hover:underline mt-1 inline-block"
+                >
+                  khandanish909577@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <span className="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[#9BA39B] block">
+                  Location
+                </span>
+                <p className="text-base text-[#E9E4DB] mt-1">Mumbai, India</p>
+              </div>
+
+              <div className="flex items-center gap-4 pt-2">
+                <a
+                  href="https://github.com/danishkhan8909"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-white/20 p-2.5 text-[#E9E4DB] hover:bg-[#E9E4DB] hover:text-[#0E110E] transition-colors"
+                  aria-label="GitHub"
+                >
+                  <FaGithub />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-white/20 p-2.5 text-[#E9E4DB] hover:bg-[#E9E4DB] hover:text-[#0E110E] transition-colors"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin />
+                </a>
+                <a
+                  href="mailto:khandanish909577@gmail.com"
+                  className="border border-white/20 p-2.5 text-[#E9E4DB] hover:bg-[#E9E4DB] hover:text-[#0E110E] transition-colors"
+                  aria-label="Email"
+                >
+                  <FaEnvelope />
+                </a>
+              </div>
+            </div>
           </div>
-        )}
 
-        {/* Name */}
-        <div>
-          <label className="block mb-1.5 text-sm font-medium text-gray-300">
-            Your Name
-          </label>
-          <input
-            type="text"
-            name="name"
-            placeholder="Enter your name"
-            className="w-full p-3.5 rounded-xl border border-white/10
-                         bg-white/5 text-white placeholder-gray-500
-                         focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all"
-            required
-            disabled={status === 'sending'}
-          />
+          {/* Right Form Panel */}
+          <div className="lg:col-span-7">
+            <form
+              className="space-y-5 border border-white/15 bg-white/[0.03] p-6 sm:p-10"
+              onSubmit={sendEmail}
+            >
+              {/* Status Messages */}
+              {status === 'success' && (
+                <div className="p-4 border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 text-sm font-medium">
+                  Message sent successfully! I will get back to you soon. ✅
+                </div>
+              )}
+              {status === 'error' && (
+                <div className="p-4 border border-rose-400/40 bg-rose-500/10 text-rose-300 text-sm font-medium">
+                  {errorMessage || 'Something went wrong. Please try again or email me directly.'} ❌
+                </div>
+              )}
+
+              {/* Name */}
+              <div>
+                <label className="block mb-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#9BA39B]">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Enter your name"
+                  className="w-full p-3.5 border border-white/20 bg-[#0E110E] text-[#E9E4DB] placeholder-[#686e68] focus:outline-none focus:border-[#E9E4DB] transition-colors"
+                  required
+                  disabled={status === 'sending'}
+                />
+              </div>
+
+              {/* Email */}
+              <div>
+                <label className="block mb-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#9BA39B]">
+                  Your Email
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  className="w-full p-3.5 border border-white/20 bg-[#0E110E] text-[#E9E4DB] placeholder-[#686e68] focus:outline-none focus:border-[#E9E4DB] transition-colors"
+                  required
+                  disabled={status === 'sending'}
+                />
+              </div>
+
+              {/* Message */}
+              <div>
+                <label className="block mb-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#9BA39B]">
+                  Your Message
+                </label>
+                <textarea
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message..."
+                  className="w-full p-3.5 border border-white/20 bg-[#0E110E] text-[#E9E4DB] placeholder-[#686e68] focus:outline-none focus:border-[#E9E4DB] transition-colors"
+                  required
+                  disabled={status === 'sending'}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#E9E4DB] text-[#0E110E] px-8 py-4 font-mono-label text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {status === 'sending' ? (
+                  <>
+                    <FaSpinner className="animate-spin text-sm" /> Sending...
+                  </>
+                ) : (
+                  <>
+                    <FaPaperPlane className="text-xs" /> Send Message
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
         </div>
-
-        {/* Email */}
-        <div>
-          <label className="block mb-1.5 text-sm font-medium text-gray-300">
-            Your Email
-          </label>
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            className="w-full p-3.5 rounded-xl border border-white/10
-                         bg-white/5 text-white placeholder-gray-500
-                         focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all"
-            required
-            disabled={status === 'sending'}
-          />
-        </div>
-
-        {/* Message */}
-        <div>
-          <label className="block mb-1.5 text-sm font-medium text-gray-300">
-            Your Message
-          </label>
-          <textarea
-            name="message"
-            rows="5"
-            placeholder="Write your message..."
-            className="w-full p-3.5 rounded-xl border border-white/10
-                         bg-white/5 text-white placeholder-gray-500
-                         focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all"
-            required
-            disabled={status === 'sending'}
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-3.5 rounded-xl text-base font-semibold hover:brightness-110 shadow-lg shadow-orange-500/10 transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {status === 'sending' ? (
-            <>
-              <FaSpinner className="animate-spin text-lg" /> Sending...
-            </>
-          ) : (
-            <>
-              <FaPaperPlane className="text-sm" /> Send Message
-            </>
-          )}
-        </button>
-      </form>
-
-      <div className="mt-12 pt-6 border-t border-white/5 text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="flex items-center gap-2 text-sm sm:text-base">
-          Email:{' '}
-          <a
-            href="mailto:khandanish909577@gmail.com"
-            className="text-amber-400 hover:underline hover:text-amber-300 transition-colors"
-          >
-            khandanish909577@gmail.com
-          </a>
-        </p>
-        <p className="text-sm sm:text-base">Location: Mumbai, India</p>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
 };
 
 export default Contact;

@@ -1,139 +1,188 @@
 'use client';
 
 import React from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaFileDownload } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaFileDownload, FaArrowRight } from 'react-icons/fa';
+import { EditorialMark } from '@/components/layout/navbar';
 
 const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-[#030712] px-4 sm:px-6 md:px-8 pt-10"
       aria-labelledby="hero-title"
+      className="relative bg-[#E9E4DB] text-[#111311] border-b border-[#111311]/15 overflow-hidden"
     >
-      {/* Dynamic gradient background glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/4 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 right-1/4 h-[500px] w-[500px] rounded-full bg-orange-600/10 blur-[120px]"
-      />
-
-      {/* Top gold sheen */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-amber-400/30 to-transparent"
-      />
-
-      {/* Container */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-        {/* Eyebrow */}
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs sm:text-sm font-semibold text-amber-400 border border-amber-500/20">
-          <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-          Available for Freelance & Full-time Roles
-        </span>
-
-        {/* Title */}
-        <h1
-          id="hero-title"
-          className="mt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1]"
-        >
-          Hi, I&apos;m{' '}
-          <span className="relative inline-block">
-            <span className="bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 bg-clip-text text-transparent">
-              Danish Khan
-            </span>
-          </span>
-        </h1>
-
-        {/* Subtitle (expanded description) */}
-        <p className="mx-auto mt-6 max-w-3xl text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed">
-          Full-Stack Web Developer specializing in building high-performance, accessible, and scalable applications using{' '}
-          <span className="font-semibold text-amber-400">Next.js</span>,{' '}
-          <span className="font-semibold text-amber-400">React</span>,{' '}
-          <span className="font-semibold text-amber-400">Node.js</span>, and{' '}
-          <span className="font-semibold text-amber-400">Tailwind CSS</span>. 
-          Bridging design and DevOps to deploy robust cloud infrastructures.
-        </p>
-
-        {/* Secondary line for credibility */}
-        <div className="mx-auto mt-4 max-w-2xl flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm sm:text-base text-gray-400">
-          <span>6+ Months Experience</span>
-          <span className="text-gray-600">•</span>
-          <span>Full-Stack MERN</span>
-          <span className="text-gray-600">•</span>
-          <span>DevOps & Docker</span>
-          <span className="text-gray-600">•</span>
-          <span>SEO Optimized</span>
+      {/* Top thin architectural bar */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 pt-6 pb-2 flex items-center justify-between text-xs font-mono-label uppercase tracking-[0.2em] text-[#555955]">
+        <div className="flex items-center gap-3">
+          <EditorialMark className="w-5 h-5 text-[#111311]" />
+          <span>Edition 2026</span>
         </div>
-
-        {/* Social Icons row */}
-        <div className="mt-6 flex justify-center items-center gap-5">
-          <a
-            href="https://github.com/danishkhan8909"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-amber-400 text-2xl transition-all duration-300 hover:scale-110"
-            aria-label="GitHub Profile"
-          >
-            <FaGithub />
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-amber-400 text-2xl transition-all duration-300 hover:scale-110"
-            aria-label="LinkedIn Profile"
-          >
-            <FaLinkedin />
-          </a>
-          <a
-            href="mailto:khandanish909577@gmail.com"
-            className="text-gray-400 hover:text-amber-400 text-2xl transition-all duration-300 hover:scale-110"
-            aria-label="Send Email"
-          >
-            <FaEnvelope />
-          </a>
-        </div>
-
-        {/* CTA group */}
-        <div className="mt-8 mx-auto w-full max-w-xl flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="#contact"
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 min-h-12 text-white text-base font-semibold shadow-lg hover:shadow-orange-500/20 hover:brightness-110 transition-all duration-300 active:translate-y-[1px]"
-            aria-label="Contact danish"
-          >
-            Let&apos;s Connect
-          </a>
-
-          <a
-            href="#projects"
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-white/10 bg-white/5 px-6 py-3 min-h-12 text-base text-gray-200 backdrop-blur hover:bg-white/10 hover:text-white transition-all duration-300"
-            aria-label="View projects"
-          >
-            View My Work
-          </a>
-          
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 px-6 py-3 min-h-12 text-base text-amber-400 hover:bg-amber-500/10 transition-all duration-300"
-            aria-label="Download Resume"
-          >
-            <FaFileDownload className="text-sm" /> Resume
-          </a>
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+          <span className="text-[#111311] font-medium">Available for Work</span>
         </div>
       </div>
 
-      {/* Bottom vignette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-24 w-full bg-gradient-to-t from-[#030712] to-transparent"
-      />
+      {/* Main Editorial Canvas */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 pt-4 pb-12 sm:pb-16 relative">
+        {/* Vertical Rotated Side Signature (matches reference slide) */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex items-center gap-3 absolute left-8 bottom-16 origin-bottom-left -rotate-90 text-xs font-mono-label tracking-[0.22em] uppercase text-[#555955] whitespace-nowrap"
+        >
+          <span>By: Danish Khan</span>
+          <span className="w-8 h-px bg-[#111311]/30" />
+          <span>Mumbai, India</span>
+        </div>
+
+        <div className="lg:pl-12">
+          {/* Giant Condensed Title */}
+          <h1
+            id="hero-title"
+            className="font-display text-[21vw] sm:text-[17.5vw] lg:text-[11.5rem] xl:text-[13rem] leading-[0.84] tracking-[-0.025em] text-[#111311] select-none"
+          >
+            PORTFOLIO
+          </h1>
+
+          {/* Subtitle immediately beneath giant heading */}
+          <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#111311]/20 pb-6">
+            <p className="text-base sm:text-xl font-medium tracking-tight text-[#111311]">
+              Full-Stack MERN Developer &amp; DevOps Engineer
+            </p>
+            <p className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#555955]">
+              Next.js • React • Node.js • Docker
+            </p>
+          </div>
+
+          {/* Lower Editorial Split Spread (Image + Studio Name + Copy) */}
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left/Center Editorial Visual + Name Lockup */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
+              <div className="sm:col-span-6 relative bg-[#0E110E] overflow-hidden border border-[#111311]/20 group">
+                <img
+                  src="/danish.jpeg"
+                  alt="Danish Khan"
+                  className="w-full h-72 sm:h-80 object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
+                />
+                <div className="absolute top-3 left-3 bg-[#E9E4DB] text-[#111311] font-mono-label text-[10px] uppercase tracking-[0.18em] px-2.5 py-1">
+                  01 / Profile
+                </div>
+              </div>
+
+              <div className="sm:col-span-6 flex flex-col justify-between h-full py-1">
+                <div>
+                  <span className="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[#555955]">
+                    Identity
+                  </span>
+                  <div className="font-display text-5xl sm:text-6xl leading-[0.88] text-[#111311] mt-2">
+                    DANISH
+                    <br />
+                    KHAN
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#111311]/15">
+                  <p className="text-xs sm:text-sm text-[#383B38] leading-relaxed">
+                    Designing crisp, high-performance web products and automating reliable cloud
+                    deployments with modern full-stack architectures.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Editorial Action & Metadata Column */}
+            <div className="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#111311]/20 pt-6 lg:pt-0 lg:pl-8">
+              <div className="space-y-4">
+                <span className="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[#555955]">
+                  Core Focus
+                </span>
+                <p className="text-sm sm:text-base text-[#232623] leading-relaxed">
+                  Specializing in scalable applications built with{' '}
+                  <strong className="font-semibold text-[#111311]">Next.js</strong>,{' '}
+                  <strong className="font-semibold text-[#111311]">React</strong>,{' '}
+                  <strong className="font-semibold text-[#111311]">Node.js</strong>, and{' '}
+                  <strong className="font-semibold text-[#111311]">Tailwind CSS</strong> — bridging
+                  clean UI engineering with DevOps pipelines.
+                </p>
+
+                {/* Compact Credibility Strip */}
+                <div className="grid grid-cols-2 gap-3 pt-2">
+                  <div className="border border-[#111311]/15 p-3 bg-[#E3DDD2]">
+                    <div className="font-display text-2xl text-[#111311]">6+ MOS</div>
+                    <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#555955] mt-0.5">
+                      Hands-on Exp
+                    </div>
+                  </div>
+                  <div className="border border-[#111311]/15 p-3 bg-[#E3DDD2]">
+                    <div className="font-display text-2xl text-[#111311]">10+</div>
+                    <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#555955] mt-0.5">
+                      Projects Shipped
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA & Social Row */}
+              <div className="mt-8 space-y-4">
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center gap-2 bg-[#111311] text-[#E9E4DB] px-5 py-3 text-xs font-mono-label uppercase tracking-[0.16em] hover:bg-[#2a2e2a] transition-colors"
+                  >
+                    Let&apos;s Connect <FaArrowRight className="text-[11px]" />
+                  </a>
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center justify-center border border-[#111311] text-[#111311] px-5 py-3 text-xs font-mono-label uppercase tracking-[0.16em] hover:bg-[#111311] hover:text-[#E9E4DB] transition-colors"
+                  >
+                    View Work
+                  </a>
+                  <a
+                    href="/resume.pdf"
+                    download
+                    className="inline-flex items-center justify-center gap-2 border border-[#111311]/30 text-[#111311] px-4 py-3 text-xs font-mono-label uppercase tracking-[0.16em] hover:border-[#111311] transition-colors"
+                  >
+                    <FaFileDownload className="text-xs" /> CV
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-5 pt-2 text-[#111311]">
+                  <span className="font-mono-label text-[11px] uppercase tracking-widest text-[#555955]">
+                    Connect:
+                  </span>
+                  <a
+                    href="https://github.com/danishkhan8909"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-60 transition-opacity text-lg"
+                    aria-label="GitHub Profile"
+                  >
+                    <FaGithub />
+                  </a>
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-60 transition-opacity text-lg"
+                    aria-label="LinkedIn Profile"
+                  >
+                    <FaLinkedin />
+                  </a>
+                  <a
+                    href="mailto:khandanish909577@gmail.com"
+                    className="hover:opacity-60 transition-opacity text-lg"
+                    aria-label="Send Email"
+                  >
+                    <FaEnvelope />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
 
 export default Hero;
-

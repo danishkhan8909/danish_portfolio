@@ -1,58 +1,101 @@
 'use client';
 
 import React from 'react';
+import { EditorialMark } from '@/components/layout/navbar';
+
+const stats = [
+  { value: '10+', label: 'Projects Completed' },
+  { value: '6+', label: 'Months Experience' },
+  { value: '12+', label: 'Tech Stack Skills' },
+  { value: '100%', label: 'Commitment & Delivery' },
+];
 
 const About = () => {
-  const stats = [
-    { value: '10+', label: 'Projects Completed' },
-    { value: '6+', label: 'Months Experience' },
-    { value: '12+', label: 'Tech Stack Skills' },
-    { value: '100%', label: 'Commitment & Support' },
-  ];
-
   return (
-    <section id="about" className="min-h-[75vh] flex items-center bg-[#070c1b] px-4 sm:px-6 md:px-8 py-16 sm:py-24 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-orange-500/5 blur-[100px]" />
-
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Text Content */}
-        <div className="text-left">
-          <span className="text-amber-400 font-mono text-sm tracking-wider uppercase">Who I Am</span>
-          <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
-            About Me
-          </h2>
-
-          <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
-            Hello! I&apos;m <span className="font-semibold text-amber-400">Danish Khan</span>. I&apos;m a passionate <span className="text-white font-medium">MERN Stack Developer</span> and <span className="text-white font-medium">DevOps Engineer</span> dedicated to building modern web applications that are highly functional, blazing fast, and visually engaging.
-          </p>
-
-          <p className="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed">
-            I specialize in crafting pixel-perfect responsive layouts with <span className="text-amber-400 font-medium">Next.js/React</span> and setting up reliable backend systems using <span className="text-amber-400 font-medium">Node.js, Express, and MongoDB</span>. Additionally, I configure automated deployment pipelines and Docker containers to ensure smooth, production-ready operations.
-          </p>
-
-          {/* Stats Grid */}
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            {stats.map((stat, i) => (
-              <div key={i} className="p-4 rounded-xl bg-white/5 border border-white/5 backdrop-blur-sm">
-                <div className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">{stat.value}</div>
-                <div className="text-xs sm:text-sm text-gray-400 mt-1">{stat.label}</div>
-              </div>
-            ))}
+    <section
+      id="about"
+      className="bg-[#0E110E] text-[#E9E4DB] border-b border-white/10 py-20 sm:py-28 px-4 sm:px-8 relative overflow-hidden"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Top Metadata Row */}
+        <div className="flex items-center justify-between border-b border-white/15 pb-4 mb-12">
+          <div className="flex items-center gap-3 font-mono-label text-xs uppercase tracking-[0.2em] text-[#9BA39B]">
+            <EditorialMark className="w-4 h-4 text-[#E9E4DB]" />
+            <span>02 // About &amp; Philosophy</span>
           </div>
+          <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#9BA39B]">
+            Mumbai, IN
+          </span>
         </div>
 
-        {/* Profile Image */}
-        <div className="flex justify-center md:justify-end">
-          <div className="relative group">
-            {/* Glowing border background */}
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-600 to-rose-500 opacity-60 blur-sm group-hover:opacity-100 transition duration-1000 group-hover:duration-200" />
-            <img
-              src="/danish.jpeg"
-              alt="Danish Khan Profile"
-              className="relative w-56 h-56 sm:w-68 sm:h-68 md:w-80 md:h-80 lg:w-[350px] lg:h-[350px] rounded-2xl shadow-2xl object-cover border border-white/10"
-              loading="lazy"
-            />
+        {/* Stacked Giant Condensed Statement (matches dark reference slide) */}
+        <div className="mb-14">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.9] tracking-[-0.02em] uppercase">
+            <span className="block text-[#E9E4DB]">WE BUILD FAST APPS.</span>
+            <span className="block text-[#B8BEB8]">SPARK CREATIVITY.</span>
+            <span className="block text-[#8C938D]">SHIP CLEAN SYSTEMS.</span>
+            <span className="block text-[#E9E4DB]">AND MAKE AN IMPRESSION</span>
+            <span className="block text-[#E9E4DB]">THAT LASTS.</span>
+          </h2>
+        </div>
+
+        {/* Editorial Split Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-8 border-t border-white/15">
+          {/* Left Bio Copy */}
+          <div className="lg:col-span-7 space-y-5">
+            <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#9BA39B]">
+              Who I Am
+            </span>
+            <p className="text-base sm:text-lg text-[#D5D1C8] leading-relaxed">
+              Hello! I&apos;m <strong className="text-[#E9E4DB] font-semibold">Danish Khan</strong>,
+              a passionate <strong className="text-[#E9E4DB] font-semibold">MERN Stack Developer</strong>{' '}
+              and <strong className="text-[#E9E4DB] font-semibold">DevOps Engineer</strong>{' '}
+              dedicated to building modern web applications that are highly functional, blazing fast,
+              and visually engaging.
+            </p>
+            <p className="text-base sm:text-lg text-[#9BA39B] leading-relaxed">
+              I specialize in crafting pixel-perfect responsive layouts with{' '}
+              <span className="text-[#E9E4DB]">Next.js / React</span> and engineering reliable
+              backend architectures with{' '}
+              <span className="text-[#E9E4DB]">Node.js, Express, and MongoDB</span>. Beyond code, I
+              configure automated deployment pipelines and Docker containers for smooth,
+              production-ready operations.
+            </p>
+
+            {/* Stats Row */}
+            <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {stats.map((stat, i) => (
+                <div
+                  key={i}
+                  className="border border-white/15 bg-white/[0.02] p-4 hover:border-white/35 transition-colors"
+                >
+                  <div className="font-display text-3xl sm:text-4xl text-[#E9E4DB]">
+                    {stat.value}
+                  </div>
+                  <div className="font-mono-label text-[11px] uppercase tracking-wider text-[#9BA39B] mt-1">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Editorial Photo & Caption Card */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+            <div className="border border-white/15 bg-[#151915] p-3">
+              <div className="overflow-hidden aspect-[4/3] bg-[#0a0c0a]">
+                <img
+                  src="/danish.jpeg"
+                  alt="Danish Khan Profile"
+                  className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
+                  loading="lazy"
+                />
+              </div>
+              <div className="pt-3 flex items-center justify-between font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#9BA39B]">
+                <span>Danish Khan</span>
+                <span>Full-Stack // DevOps</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -61,4 +104,3 @@ const About = () => {
 };
 
 export default About;
-
